@@ -6,6 +6,6 @@ WIP
 
 WIP
 
-## Custom Portal Frame Block Tag
+## Custom Portal Frame
 
 WIP
