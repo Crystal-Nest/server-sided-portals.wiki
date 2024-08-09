@@ -2,6 +2,7 @@
 ## [Getting started](https://github.com/Crystal-Nest/server-sided-portals/wiki/Getting-started)
 * [Add as a dependency](https://github.com/Crystal-Nest/server-sided-portals/wiki/Getting-started#add-as-a-dependency)
 ## [Datapack usage](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage)
+* [Creating a Datapack](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#creating-a-datapack)
 * [Custom Dimension](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#custom-dimension)
 * [Custom Dimension Type](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#custom-dimension-type)
 * [Custom Portal Frame](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#custom-portal-frame)
