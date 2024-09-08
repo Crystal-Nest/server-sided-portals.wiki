@@ -20,4 +20,6 @@ https://misode.github.io/dimension-type/
 
 WIP
 
+Before 1.21 it's `blocks`, after it's `block.
+
 https://minecraft.wiki/w/Tag#Block_tags
