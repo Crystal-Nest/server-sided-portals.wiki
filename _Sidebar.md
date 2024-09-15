@@ -7,4 +7,4 @@
 * [Custom Dimension Type](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#custom-dimension-type)
 * [Custom Portal Frame](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#custom-portal-frame)
 ## [API usage](https://github.com/Crystal-Nest/server-sided-portals/wiki/API-usage)
-* [CustomPortalChecker](https://github.com/Crystal-Nest/server-sided-portals/wiki/API-usage#customportalchecker)
+* [`CustomPortalChecker`](https://github.com/Crystal-Nest/server-sided-portals/wiki/API-usage#customportalchecker)
