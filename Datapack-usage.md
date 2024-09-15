@@ -3,6 +3,8 @@
 To create a datapack you can follow [this guide](https://minecraft.wiki/w/Tutorials/Creating_a_data_pack).  
 However, if you're creating a mod, you should just put your files under `resources/data/`.
 
+Make sure you put all the required files under `server_sided_portals` namespace for them to be recognized.
+
 ## Custom Dimension
 
 A custom dimension is created via a single JSON file, and it defines world generation.  
