@@ -32,7 +32,7 @@ Make sure to point to the latest version for the specific Minecraft version.
 In your common `build.gradle` add the following dependency:
 ```groovy
 dependencies {
-  implementation "it.crystalnest:server-sided-portals-version-common:$minecraft_version-$server_sided_portals_version"
+  implementation "it.crystalnest:server-sided-portals-common:$minecraft_version-$server_sided_portals_version"
 }
 ```
 
@@ -44,7 +44,7 @@ dependencies {
   In your fabric `build.gradle` add the following dependency:
   ```groovy
   dependencies {
-    modImplementation "it.crystalnest:server-sided-portals-version-fabric:$minecraft_version-$server_sided_portals_version"
+    modImplementation "it.crystalnest:server-sided-portals-fabric:$minecraft_version-$server_sided_portals_version"
   }
   ```
 </details>
