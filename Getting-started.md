@@ -102,7 +102,7 @@ Depending on the mod loader, you need to declare Server Sided Portals dependency
     # Change this field to use Forge syntax if on 1.20.2
     type = "required"
     versionRange = "[${server_sided_portals_version},)"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
   ```
 </details>
@@ -116,7 +116,7 @@ Depending on the mod loader, you need to declare Server Sided Portals dependency
     modId = "server_sided_portals_version"
     mandatory = true
     versionRange = "[${server_sided_portals_version},)"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
   ```
 </details>
