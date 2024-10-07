@@ -2,7 +2,7 @@
 
 `CustomPortalChecker` is a utility interface used within the mod itself, but that can prove useful for other mods too.
 
-It's essentially an interface applied via mixins to the Vanilla `PortalShape` class, adding a single instance method that can be used to query the dimension the referenced portal structure is linked to (Nether portals included).  
+It's essentially an interface applied via mixins to the Vanilla `PortalShape` class, adding a single instance method, `ResourceKey<Level> dimension()`, that can be used to query the dimension the referenced portal structure is linked to (Nether portals included).  
 To access this method via a `PortalShape` instance, you can safely cast it to `CustomPortalChecker`.
 
 `CustomPortalChecker` also provides several static utility methods that can be accessed directly through the interface itself:
