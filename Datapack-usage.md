@@ -20,3 +20,5 @@ You can use [this generator](https://misode.github.io/dimension-type/) to create
 A portal frame consists of the blocks around the actual portal that allow its formation.  
 To define which blocks your custom portal frame can be made of you just have to create a [block tag](https://minecraft.wiki/w/Tag#Block_tags).  
 Each block listed in your block tag can be used to create your custom portal frame interchangeably. Also, when the game automatically creates one of your custom portals, each block will be chosen randomly from the block tag.
+
+The name of the block tag needs to be the same as your dimension: if your dimension file is called `my_dim.json`, then your block tag needs to be `my_dim.json` as well. 
