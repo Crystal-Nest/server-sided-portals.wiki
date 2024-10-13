@@ -5,6 +5,8 @@ However, if you're creating a mod, you should just put your files under `resourc
 
 Make sure you put all the required files under `server_sided_portals` namespace for them to be recognized.
 
+For a mod working example, you can check out [Nightworld](https://github.com/Crystal-Nest/nightworld).
+
 ## Custom Dimension
 
 A custom dimension is created via a single JSON file, and it defines world generation.  
