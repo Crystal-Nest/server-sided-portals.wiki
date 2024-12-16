@@ -23,7 +23,7 @@ repositories {
 
 In your `gradle.properties` add this line:
 ```groovy
-server_sided_portals_version = 1.0.0
+server_sided_portals_version = 1.1.1
 ```
 Make sure to point to the latest version for the specific Minecraft version.
 
