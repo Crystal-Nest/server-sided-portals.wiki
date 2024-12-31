@@ -12,9 +12,16 @@ In your root `build.gradle` add the following repositories:
 ```groovy
 repositories {
   // Crystal Nest repository where Server Sided Portals is hosted.
-  maven {
-    name = "Crystal Nest"
-    url = "https://maven.crystalnest.it"
+  exclusiveContent {
+    forRepository {
+      maven {
+        name = "Crystal Nest"
+        url = "https://maven.crystalnest.it"
+      }
+    }
+    filter {
+      includeGroup "it.crystalnest"
+    }
   }
 }
 ```
