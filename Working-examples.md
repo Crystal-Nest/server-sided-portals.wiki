@@ -2,7 +2,9 @@
 
 You can find an up-to-date example of a working datapack using Sever Sided Portals [here](https://github.com/Crystal-Nest/ssp-datapack-example).
 
-This simple example datapack provides the basic structure to use Server Sided Portals to create a custom dimension, in this case a copy of the Overworld, and define a block tag for the portal frame that allows traveling to said dimension.
+This simple example datapack provides the basic structure to use Server Sided Portals.  
+It adds two dimensions, a copy of the overworld and a complete void one, and defines for each the block tag for the portal frame.  
+For the overworld-copy dimension, an item tag is added to change the requirement to light up the portal: a breeze rod is required.
 
 ## Mod
 
