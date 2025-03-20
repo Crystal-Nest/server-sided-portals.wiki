@@ -22,6 +22,9 @@ You can use [this generator](https://misode.github.io/dimension-type/) to create
 
 If you are adding portals for an existing dimension, or your custom dimension uses a predefined dimension type, you can skip this step.
 
+If you want to tweak the travel ratio of your dimension (e.g., create a fast travel or pocket dimension), you can follow this _extremely_ easy [guide](https://github.com/Crystal-Nest/server-sided-portals/issues/5#issuecomment-2741757999).  
+It's just a matter of setting a field in your dimension type JSON file.
+
 ## Custom Portal Frame
 
 A portal frame consists of the blocks around the actual portal that allow its formation.  
