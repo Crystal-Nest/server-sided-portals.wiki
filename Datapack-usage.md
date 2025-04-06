@@ -1,43 +1,125 @@
 ## Creating a Datapack
 
-To create a datapack you can follow [this guide](https://minecraft.wiki/w/Tutorials/Creating_a_data_pack).  
-Make sure you put all the required files under the same namespace for them to be recognized.
+To create a datapack, you can follow [this guide](https://minecraft.wiki/w/Tutorials/Creating_a_data_pack).  
+Ensure all required files are placed under the same namespace for correct recognition.
 
-### Usage with a mod
+### Using Datapacks with Mods
 
-However, if you're creating a mod, you should just put your files under `resources/data/mod_id/`.  
+When developing a mod instead, simply place your datapack files in `resources/data/mod_id/`.  
 If you'd rather have the SSP-related datapack toggleable by the user, you can leverage [Cobweb static datapack API](https://github.com/Crystal-Nest/cobweb/wiki/Common-API#static--dynamic-resource-packs).
 
 ## Custom Dimension
 
-A custom dimension is created via a single JSON file, and it defines world generation.  
+Custom dimensions are defined with a single JSON file, and define world generation.  
 You can use [this generator](https://misode.github.io/dimension/) to create your own.
 
-If you are adding portals for an existing dimension, you can skip this step.
+If you're adding portals to an existing dimension, skip this step.
 
 ## Custom Dimension Type
 
-A custom dimension type is created via a single JSON file, and it defines dimension properties, for example whether beds work.  
+Custom dimension types are defined with a single JSON file specifying dimension properties (e.g., bed explosion).  
 You can use [this generator](https://misode.github.io/dimension-type/) to create your own.
 
-If you are adding portals for an existing dimension, or your custom dimension uses a predefined dimension type, you can skip this step.
+If your dimension uses an existing dimension type or you're adding portals to an existing dimension, skip this step.
 
-If you want to tweak the travel ratio of your dimension (e.g., create a fast travel or pocket dimension), you can follow this _extremely_ easy [guide](https://github.com/Crystal-Nest/server-sided-portals/issues/5#issuecomment-2741757999).  
-It's just a matter of setting a field in your dimension type JSON file.
+To adjust dimension travel ratios (such as creating fast-travel or pocket dimensions), follow this simple [guide](https://github.com/Crystal-Nest/server-sided-portals/issues/5#issuecomment-2741757999).  
+Modifying the travel ratio is straightforward and involves editing a specific field in your dimension type JSON file.
 
 ## Custom Portal Frame
 
-A portal frame consists of the blocks around the actual portal that allow its formation.  
-To define which blocks your custom portal frame can be made of you just have to create a [block tag](https://minecraft.wiki/w/Tag#Block_tags).  
-Each block listed in your block tag can be used to create your custom portal frame interchangeably. Also, when the game automatically creates one of your custom portals, each block will be chosen randomly from the block tag.
+Portal frames are blocks surrounding and enabling portal formation.  
+Define these by creating a [block tag](https://minecraft.wiki/w/Tag#Block_tags).
 
-The tag must be located under the same namespace as the dimension, and its name needs to be `dimension_portal_frame`, where `dimension` is the dimension name.
+- Each block listed in the tag can interchangeably form the portal frame.
+- Automatically generated portals will select blocks randomly from this tag.
+
+Your tag must be placed under the same namespace as the dimension and named `dimension_portal_frame.json`, where `dimension` is the dimension name.
 
 ## Custom Portal Igniter
 
-A Nether portal lights up with fire. For example, using flint and steel, a fire charge, or tricks with wood and lava are all viable methods of lighting up a Nether portal.  
-By default, any custom portals will work in the same way. However, you might wish to force a specific item (or set of) to light up your custom portals.  
-For this reason, you can optionally define an item tag to specify which items are required to light up your custom portals.  
-Be aware that, if your item tag is present and non-empty, then lighting up your custom portals by normal means (fire) won't be possible anymore.
+Nether portals typically ignite using fire methods (e.g., flint and steel, fire charges, lava-wood tricks).  
+Custom portals default to the same fire mechanism, unless otherwise specified.
 
-The tag must be located under the same namespace as the dimension, and its name needs to be `dimension_portal_igniter`, where `dimension` is the dimension name.
+To restrict portal ignition to specific items:
+
+- Define an item tag specifying allowed igniter items.
+- If this item tag exists and is non-empty, standard fire ignition methods won't work anymore.
+
+Your tag must be placed under the same namespace as the dimension and named  `dimension_portal_igniter.json`, where `dimension` is the dimension name.
+
+## Dimension Tweak
+
+Dimension tweaks allow additional customization for any dimension.
+
+Create tweaks by adding JSON files to your datapack under `data/server_sided_portals/tweaks/`.  
+Choose unique filenames to prevent unintended overrides. Each tweak JSON file contains an array of tweak objects specifying dimension modifications:
+```jsonc
+[
+  {
+    "dimension": "namespace:dimension_name", // Dimension to which the tweak is applied.
+    "connection": "namespace:connection_dimension", // Optional connection tweak.
+    "gamemode": [
+      // Optional list of gamemode tweaks.
+    ]
+  }
+  // Optionally, more dimension tweaks for other dimensions.
+]
+```
+
+### Connection Tweak
+
+Define a connection tweak to specify from which dimension your custom dimension is accessible.  
+A dimension can have only **one** connection dimension, but a single dimension can act as the connection dimension for **multiple** other dimensions.
+
+For example, imagine you have a custom dimension called _X_.  
+By default, you can only create portals to X from the Overworld. Similarly, portals made of X's frame blocks within X will take you back to the Overworld. However, portals made of X's frame blocks won't even light up in other dimensions. In this case, the Overworld is considered the **connection dimension** for X.  
+In our example, the Overworld serves as the connection dimension for both X and the Nether.  
+However, you can change this behavior by adding a dimension tweak `data/server_sided_portals/tweaks/example.json` as follows:
+```jsonc
+[
+  {
+    "dimension": "example:x",
+    "connection": "minecraft:the_nether" // Defaults to the Overworld.
+  }
+]
+```
+With this tweak, you’ll no longer be able to create portals to X from the Overworld. Instead, portals to X must be created in the Nether, and any portals within X will now lead back to the Nether.
+
+### Gamemode Tweak
+
+Gamemode tweaks change player gamemodes upon entering dimensions.  
+For a given dimension, there can be multiple gamemode tweaks. Just make sure they don't overlap!
+
+This example sets the player's gamemode to adventure mode upon entering the specified dimension:
+```jsonc
+{
+  "type": "adventure"
+}
+```
+
+Advanced configurations can target specific player groups using blacklist (default) or whitelist modes:
+
+- Blacklist mode excludes listed players or permission levels from gamemode changes:
+```jsonc
+{
+  "type": "adventure",
+  "permission": 3,
+  "players": [
+    "6be8d691-9635-4468-ace3-69a05a4440b6"
+  ]
+}
+```
+This tweak applies the adventure gamemode to all players except those with permission level greater than 3 or whose UUIDs are listed.
+- Whitelist mode applies changes only to specified players or permissions:
+```jsonc
+{
+  "type": "creative",
+  "permission": 4,
+  "players": [
+    "069a79f4-44e9-4726-a5be-fca90e38aaf5"
+  ],
+  "whitelist": true
+}
+```
+This tweak applies the creative gamemode only to players with permission level greater than or equal to 4, or those whose UUIDs are listed.  
+Note the additional `"whitelist"` field: it must be set to `true` for the tweak to operate in whitelist mode. If unspecified or set to `false`, the tweak will operate in blacklist mode.
