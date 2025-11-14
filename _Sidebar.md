@@ -10,6 +10,7 @@
 * [Custom Portal Igniter](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#custom-portal-igniter)
 * [Dimension Tweak](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#dimension-tweak)
   * [Connection Tweak](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#connection-tweak)
+  * [Permission Tweak](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#permission-tweak)
   * [Gamemode Tweak](https://github.com/Crystal-Nest/server-sided-portals/wiki/Datapack-usage#gamemode-tweak)
 ## [Working examples](https://github.com/Crystal-Nest/server-sided-portals/wiki/Working-examples)
 * [Datapack](https://github.com/Crystal-Nest/server-sided-portals/wiki/Working-examples#datapack)
