@@ -58,6 +58,7 @@ Choose unique filenames to prevent unintended overrides. Each tweak JSON file co
   {
     "dimension": "namespace:dimension_name", // Dimension to which the tweak is applied.
     "connection": "namespace:connection_dimension", // Optional connection tweak.
+    "permission": { /* See the structure of permission tweaks below */ }, // Optional permission tweak
     "gamemode": [
       // Optional list of gamemode tweaks.
     ]
@@ -85,6 +86,41 @@ However, you can change this behavior by adding a dimension tweak `data/server_s
 ```
 With this tweak, you’ll no longer be able to create portals to X from the Overworld. Instead, portals to X must be created in the Nether, and any portals within X will now lead back to the Nether.
 
+### Permission Tweak
+
+Permission tweaks determine whether a player can travel to the dimension. There are 4 optional fields for a permission tweak:
+
+- `permission`: an integer specifying the permission level. Defaults to `5`.
+- `players`: a list of player UUIDs. Defaults to an empty list.
+- `teams`: a list of team names. Defaults to an empty list.
+- `whitelist`: whether the permission tweak should act as a whitelist. Defaults to `false`.
+
+As mentioned above, a permission tweak can act in 2 different modes: **blacklist** (default) or **whitelist**.
+
+In blacklist mode, allowed players are only the ones that **have a permission level strictly lower** than `permission`, their UUID is **not** in the `players` list, and they **do not belong** to any team in the `teams` list.
+
+In whitelist mode, allowed players are only the ones that either **have a permission level greater than or equal to** `permission`, or their UUID **is** in the `players` list, or they **do belong** to any team in the `teams` list.
+
+For example, with the following dimension tweak, only server operator players, or the player whose UUID is `"069a79f4-44e9-4726-a5be-fca90e38aaf5"`, or players that belong to the `coolkids` team are allowed to travel to the Nether.
+```jsonc
+[
+  {
+    "dimension": "minecraft:the_nether",
+    "permission": {
+      "permission": 4,
+      "players": [
+        "069a79f4-44e9-4726-a5be-fca90e38aaf5"
+      ],
+      "teams": [
+        "coolkids"
+      ],
+      "whitelist": true
+    }
+  }
+]
+
+```
+
 ### Gamemode Tweak
 
 Gamemode tweaks change player gamemodes upon entering dimensions.  
@@ -97,7 +133,7 @@ This example sets the player's gamemode to adventure mode upon entering the spec
 }
 ```
 
-Advanced configurations can target specific player groups using blacklist (default) or whitelist modes:
+Advanced configurations can target specific player groups using blacklist (default) or whitelist modes. The fields and their semantic is the same as permission tweaks:
 
 - Blacklist mode excludes listed players or permission levels from gamemode changes:
 ```jsonc
